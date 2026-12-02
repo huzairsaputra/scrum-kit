@@ -63,6 +63,7 @@ wawancara; sesudahnya boleh disunting tangan (di-commit ke repo proyek).
 | `branch.rilis` | tidak | Branch rilis (produksi). Hanya `/rilis` dan jalur darurat `/hotfix` yang membuka MR ke sini, dan merge-nya selalu menunggu persetujuan PO. Kosong = produksi di-deploy dari basis. |
 | `branch.integrasi` | ya | Pola branch integrasi satu sprint. `{n}` = nomor sprint tanpa nol depan. |
 | `branch.wilayah` | ya | Pola branch kerja agen (string). Wajib memuat `{wilayah}` sebagai **satu segmen utuh di antara `/`** (`sprint-{nn}/{wilayah}/{id}`, bukan `sprint-{nn}-{wilayah}-{id}`, karena nama wilayah bisa memuat `-`); pola lain ditolak `worktree-new.sh` dan dilewati hook dengan peringatan. `{nn}` = nomor sprint dua digit, `{id}` = ID item. Branch yang tidak cocok pola ini (mis. `main`, `staging`, `integrasi-*`, `claude/*`) **tidak dibatasi** hook — itu wilayah manusia/orkestrator. |
+| `merge.wajib_mutakhir` | tidak | `true`: sebelum MR item di-merge, branch-nya me-merge MR target terbaru dan CI harus sukses lagi pada HEAD baru (`docs/alur-bersama.md`, "Cara merge"). Bawaan `false`. Dipakai `/sprint` (MR item ke branch integrasi) dan `/hotfix`. |
 | `modul` | tidak | Daftar modul/aplikasi. Kosong untuk proyek satu modul. |
 | `wilayah.<nama>.agen` | ya | Nama agen plugin yang memiliki wilayah itu. |
 | `wilayah.<nama>.tulis` | ya | Glob path (relatif akar repo, `/`) yang boleh ditulis. |

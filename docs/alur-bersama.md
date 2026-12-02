@@ -65,6 +65,19 @@ hotfix yang belum di-back-merge.
   `REVIEW_REQUIRED` (GitHub), berarti forge mewajibkan approval: minta manusia memberi approval di
   forge. `BLOCKED` karena hal lain (check wajib pending/gagal, percakapan belum diselesaikan) →
   laporkan penghambatnya.
+- **Mutakhir sebelum merge** (hanya bila `merge.wajib_mutakhir` = `true`; bawaan `false`). Sebelum MR
+  item di-merge, `git merge-base --is-ancestor origin/<tujuan MR> <SHA HEAD>` harus sukses. Commit
+  dokumen orkestrator di tujuan (serah terima, putusan review) juga membuat branch item tertinggal;
+  perhitungkan itu saat menyusun urutan commit dokumen. Bila pemeriksaan gagal, branch tertinggal:
+  agen yang memiliki branch sumber me-merge `origin/<tujuan MR>` terbaru ke dalamnya (merge commit,
+  tidak pernah rebase) lalu push; CI harus sukses lagi pada SHA HEAD baru itu, dan merge memakai SHA
+  itu. Konflik kembali ke agen pemilik, dan review diulang atas penyelesaiannya. Ini setara aturan
+  "require branches to be up to date before merging" di GitHub. Biayanya satu pipeline tambahan
+  untuk tiap item yang tertinggal. Nyalakan bila item saling lepas dan masuk paralel, supaya tiap
+  item diuji bersama pekerjaan yang sudah di-merge sebelumnya; hampir tak berguna bila item
+  berurutan (tiap item baru mulai sesudah yang sebelumnya di-merge). Bila mati, item di-merge pada
+  CI untuk HEAD-nya sendiri, dan kode gabungan baru diuji pertama kali pada MR integrasi. Berlaku
+  untuk MR di forge; mode lokal tidak berubah.
 - Jangan pernah memakai `--admin` atau melewati proteksi branch.
 - Sesudah merge: `git fetch origin`; untuk tiap branch lokal item yang di-merge, hanya bila
   `git merge-base --is-ancestor <branch> origin/<tujuan MR>` sukses: `git worktree remove <worktree>`,

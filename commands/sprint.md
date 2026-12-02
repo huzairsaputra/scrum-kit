@@ -23,7 +23,8 @@ ditambahkan dan `CLAUDE_CODE_SIMPLE` dibuang dari lingkungan:
 Masih gagal → pakai tool agen milik host (Agent/subagen) bila ada, dan catat di ringkasan sprint.
 
 **Cara merge** (termasuk syarat CI dan bersih-bersih branch): baca berkas yang sama bagian "Cara
-merge" dan ikuti.
+merge" dan ikuti. Dengan `merge.wajib_mutakhir`, branch item lebih dulu me-merge
+`origin/<branch.integrasi>` terbaru dan CI berjalan lagi pada HEAD baru.
 
 Baca dulu `CLAUDE.md` dan `.claude/kit.json`. Semua nama berikut berasal dari `kit.json`:
 `{n}` = $0, `{nn}` = $0 dua digit; branch integrasi `branch.integrasi`, basis `branch.basis`,

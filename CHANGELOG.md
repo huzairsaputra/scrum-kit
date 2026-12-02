@@ -9,6 +9,14 @@ a breaking change to `.claude/kit.json`, a command name, or an agent name bumps 
   Code dispatches roles through `claude -p`; another agent on a machine that has `claude` installed
   does not, so a second subscription is never billed by surprise. Mirrors Lanewright 1.1.0 commit
   `3f24f96`; no behaviour change, since scrum-kit has no portable mode.
+- **Optional `merge.wajib_mutakhir` (default `false`), ported from Lanewright 1.1.0's `merge.require_up_to_date`:**
+  before an item MR merges, `git merge-base --is-ancestor origin/<target> <head>` must succeed; when it
+  does not, the agent that owns the source branch merges the latest target into it (a merge commit,
+  never a rebase) and pushes, CI must pass again on the new head, and the merge uses that SHA. A
+  conflict goes back to the owner and the review repeats. Documented in `docs/alur-bersama.md` ("Cara
+  merge"), `docs/kit-json.md`, `commands/sprint.md`, `commands/hotfix.md` and asked in `kit-init`. Applies
+  to MRs on a forge; local mode is unchanged. Not exercised in a real sprint yet; the Lanewright version
+  was exercised once on one item that fell behind. The Lanewright run-mode fix is a separate docs note (see the entry above).
 - **Usage limits:** `docs/alur-bersama.md` has a new section "Batas pemakaian" for `sprint`, `hotfix`
   and `rilis`. When a usage limit is near: no new agent starts, agents commit unfinished work as
   `wip:`, the handover lists every open item, and the command stops. When a stopped command is
