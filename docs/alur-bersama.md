@@ -23,6 +23,9 @@ CLI terpisah, **bukan** lewat tool Agent/subagen:
   hanya dipakai bila CLI dan Anthropic API sama-sama habis atau gagal, atau bila pengguna memintanya
   di sesi ini. Bila sudah terlanjur memakai subagen, laporkan ke pengguna dan pindah ke CLI.
   Yang dikerjakan sebelum dan sesudah pindah ada di "Batas pemakaian" di bawah.
+- Scrum-kit adalah plugin Claude Code dan tidak punya mode portabel: agen lain (Codex, Cursor) yang
+  menemukan `claude` terpasang di mesin yang sama tidak menjalankan peran lewat `claude -p`, supaya
+  langganan kedua tidak tertagih tanpa disengaja (setara perbaikan mode jalan Lanewright 1.1.0).
 - `claude -p` tidak bisa memberi persetujuan tulis `.claude/**`. Agen (terutama `platform-tooling`)
   yang perlu mengubah berkas di `.claude/` menulis berkas lain dulu, lalu melaporkan isi utuh berkas
   `.claude/` itu; kamu yang menulisnya di sesi interaktif (dengan persetujuan) dan meng-commit-nya.
