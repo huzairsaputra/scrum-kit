@@ -5,6 +5,10 @@ a breaking change to `.claude/kit.json`, a command name, or an agent name bumps 
 
 ## Unreleased
 
+- **Run-mode note (docs only):** `docs/alur-bersama.md` ("Mendispatch agen") states that only Claude
+  Code dispatches roles through `claude -p`; another agent on a machine that has `claude` installed
+  does not, so a second subscription is never billed by surprise. Mirrors Lanewright 1.1.0 commit
+  `3f24f96`; no behaviour change, since scrum-kit has no portable mode.
 - **Usage limits:** `docs/alur-bersama.md` has a new section "Batas pemakaian" for `sprint`, `hotfix`
   and `rilis`. When a usage limit is near: no new agent starts, agents commit unfinished work as
   `wip:`, the handover lists every open item, and the command stops. When a stopped command is
