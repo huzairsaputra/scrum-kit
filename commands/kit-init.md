@@ -49,7 +49,9 @@ Tanyakan hanya yang tidak bisa disimpulkan, dengan usulan hasil deteksi sebagai 
 2. Branch: basis MR (`staging` bila ada, selain itu `main`), branch produksi `branch.rilis` (mis. `main`
    bila basis `staging`; kosong bila produksi di-deploy dari basis), pola branch integrasi sprint.
    `branch.rilis` dipakai `/scrum-kit:rilis` dan jalur darurat `/scrum-kit:hotfix`; `--perbarui` pada
-   `kit.json` tanpa `branch.rilis` juga menanyakannya.
+   `kit.json` tanpa `branch.rilis` juga menanyakannya. Tanyakan juga apakah branch item harus memuat
+   branch integrasi terbaru sebelum di-merge (`merge.wajib_mutakhir`, bawaan tidak; "Cara merge" di
+   `docs/alur-bersama.md` menjelaskan kapan berguna); tulis kuncinya ke `kit.json` hanya bila jawabannya ya.
 3. Gate: perintah fmt/lint/build/test/dod per modul (usul dari langkah 1; bila belum ada, usulkan
    perintah stack bawaan dan catat bahwa CI harus memakai perintah yang sama).
    Gate (`ci`, `test`, `build`, dan lainnya) yang memanggil Python ditulis dengan `$PELUNCUR` dari

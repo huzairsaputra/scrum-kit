@@ -32,7 +32,8 @@ dibuat dari `<tujuan>`, bukan dari branch integrasi sprint:
 bercabang dari integrasi sprint berjalan dan pekerjaan sprint yang belum selesai ikut terbawa).
 
 **Cara merge** (langkah 7 dan back-merge): baca `${CLAUDE_PLUGIN_ROOT}/docs/alur-bersama.md` bagian
-"Cara merge" dan ikuti.
+"Cara merge" dan ikuti. Dengan `merge.wajib_mutakhir`, `hotfix/$0` lebih dulu me-merge `origin/<tujuan>`
+terbaru (CI lagi pada HEAD baru).
 
 ## Mode lokal (tanpa remote)
 
