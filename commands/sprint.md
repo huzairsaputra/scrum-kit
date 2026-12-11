@@ -20,7 +20,7 @@ Catatan: `claude -p --agent scrum-kit:<agen>` menjawab agen "not found" bila plu
 terpasang untuk CLI (mis. sesi ini memuat plugin lewat `--plugin-dir`). Ulangi dengan plugin
 ditambahkan dan `CLAUDE_CODE_SIMPLE` dibuang dari lingkungan:
 `env -u ANTHROPIC_API_KEY -u CLAUDE_CODE_SIMPLE claude -p --plugin-dir "${CLAUDE_PLUGIN_ROOT}" --agent scrum-kit:<agen> --permission-mode auto "<prompt>"`.
-Masih gagal → pakai tool agen milik host (Agent/subagen) bila ada, dan catat di ringkasan sprint.
+Masih gagal → ikuti urutan di "Mendispatch agen" (CLI, lalu Anthropic API; tool Agent/subagen milik host hanya bila keduanya gagal, atau bila pengguna memintanya di sesi itu), dan catat di ringkasan sprint.
 
 **Cara merge** (termasuk syarat CI dan bersih-bersih branch): baca berkas yang sama bagian "Cara
 merge" dan ikuti. Dengan `merge.wajib_mutakhir`, branch item lebih dulu me-merge
