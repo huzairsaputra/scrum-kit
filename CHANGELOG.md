@@ -23,6 +23,13 @@ a breaking change to `.claude/kit.json`, a command name, or an agent name bumps 
   continued, each unfinished item is sorted from git and the forge first, and a half-done item goes
   on in its own worktree. No usage numbers are read and no threshold is set. Not yet exercised in a
   real interrupted sprint.
+- **Two instruction conflicts removed (prompt audit, 2026-12-11; docs only):** (1) `agents/code-reviewer.md`
+  step 2 ran the full `gate.test` in every review round, while `templates/CLAUDE.md` ("Test lokal hemat
+  CPU") says each round runs the fast gates plus only the related tests and the full suite once before
+  merge; the reviewer now follows the template (full suite once, just before BERSIH). (2) `commands/sprint.md`
+  let the orchestrator fall back to the host Agent tool after a failed `--plugin-dir` retry, which
+  contradicted `docs/alur-bersama.md` ("Mendispatch agen": CLI, then Anthropic API, host sub-agents only
+  when both fail); it now points to that order. No kit.json or command-name change. Not measured on a real sprint.
 
 Upgrade: update the plugin. `.claude/kit.json` may gain the optional key `merge.wajib_mutakhir` (default `false`); nothing has to change for projects that leave it out. Before release (freeze 2026-12-15): bump `.claude-plugin/plugin.json` and the version badge in `README.md` and `README.id.md`, and confirm the date.
 

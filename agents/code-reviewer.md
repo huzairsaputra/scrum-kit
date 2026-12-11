@@ -19,7 +19,7 @@ Tanpa Write/Edit, tanpa commit. `Bash` hanya untuk perintah baca dan verifikasi:
 
 ## Langkah kedua: gate mekanis, jangan diulang dengan mata
 
-Jalankan `gate.lint`, `gate.build`, `gate.test` (siapkan lewat `gate.siapkan_test` bila perlu), dan `gate.dod` untuk modul yang tersentuh. Laporkan keluarannya. Butir yang sudah diperiksa `gate.dod` tidak diverifikasi ulang manual. Gate merah = **TIDAK BERSIH** langsung, tanpa review mendalam: tidak ada gunanya menilai logika pada diff yang gagal gate dasar.
+Jalankan `gate.lint`, `gate.build`, dan `gate.dod` untuk modul yang tersentuh, ditambah hanya test yang terkait diff (filter nama test; siapkan lewat `gate.siapkan_test` bila perlu). Suite penuh `gate.test` untuk modul yang tersentuh dijalankan **sekali**, serial, pada HEAD yang kamu tinjau, tepat sebelum kamu menyatakan **BERSIH** (aturan "Test lokal hemat CPU" di `CLAUDE.md` §2); putaran yang berakhir TIDAK BERSIH tidak menjalankannya. Laporkan keluarannya. Butir yang sudah diperiksa `gate.dod` tidak diverifikasi ulang manual. Gate merah = **TIDAK BERSIH** langsung, tanpa review mendalam: tidak ada gunanya menilai logika pada diff yang gagal gate dasar.
 
 ## Yang menjadi tugasmu: penilaian yang tidak bisa diskrip
 
