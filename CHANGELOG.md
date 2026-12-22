@@ -3,7 +3,7 @@
 All notable changes to scrum-kit. Versions follow [Semantic Versioning](https://semver.org/):
 a breaking change to `.claude/kit.json`, a command name, or an agent name bumps the major version.
 
-## v1.6.0 — 2026-12-22 (draft, not released)
+## v1.6.0 — 2026-12-22
 
 - **Run-mode note (docs only):** `docs/alur-bersama.md` ("Mendispatch agen") states that only Claude
   Code dispatches roles through `claude -p`; another agent on a machine that has `claude` installed
@@ -31,7 +31,7 @@ a breaking change to `.claude/kit.json`, a command name, or an agent name bumps 
   contradicted `docs/alur-bersama.md` ("Mendispatch agen": CLI, then Anthropic API, host sub-agents only
   when both fail); it now points to that order. No kit.json or command-name change. Not measured on a real sprint.
 
-Upgrade: update the plugin. `.claude/kit.json` may gain the optional key `merge.wajib_mutakhir` (default `false`); nothing has to change for projects that leave it out. Before release (freeze 2026-12-15): bump `.claude-plugin/plugin.json` and the version badge in `README.md` and `README.id.md`, and confirm the date.
+Upgrade: update the plugin. `.claude/kit.json` may gain the optional key `merge.wajib_mutakhir` (default `false`); nothing has to change for projects that leave it out.
 
 ## v1.5.0 — 2026-11-09
 
